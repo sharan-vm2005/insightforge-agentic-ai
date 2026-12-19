@@ -1,0 +1,73 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated files
+storage/uploads/*
+storage/reports/*
+storage/charts/*
+
+# Preserve empty directories
+!storage/uploads/.gitkeep
+!storage/reports/.gitkeep
+!storage/charts/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+build/
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Allow example configuration
+!*.tfvars.example
+
+# Terraform
+**/.terraform/

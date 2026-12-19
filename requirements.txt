@@ -1,0 +1,37 @@
+# AI and agent orchestration
+langgraph
+langchain-core
+langchain-google-genai
+langchain-aws
+tavily-python
+
+# Configuration and validation
+python-dotenv
+pydantic
+pydantic-settings
+
+# Data analysis and visualization
+pandas
+numpy
+plotly
+
+# Backend and database
+fastapi
+uvicorn
+sqlalchemy
+python-multipart
+httpx
+
+# Frontend and report generation
+streamlit
+reportlab
+requests
+
+# AWS integration
+boto3
+bedrock-agentcore
+
+# Testing
+pytest
+pytest-asyncio
+pytest-cov
