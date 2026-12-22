@@ -1,0 +1,50 @@
+FROM python:3.13-slim
+
+LABEL maintainer="Sharan V M"
+LABEL application="InsightForge AgentCore Runtime"
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    SECRET_SOURCE=aws
+
+WORKDIR /app
+
+# Create non-root application user
+RUN groupadd --gid 10001 appuser \
+    && useradd --uid 10001 \
+       --gid appuser \
+       --create-home appuser \
+    && chown appuser:appuser /app
+
+# Install AgentCore-specific dependencies
+COPY requirements-agentcore.txt .
+
+RUN python -m pip install --no-cache-dir \
+    -r requirements-agentcore.txt \
+    && python -m pip check
+
+# Copy agent modules
+COPY --chown=appuser:appuser agents/ ./agents/
+
+# Copy LangGraph orchestration
+COPY --chown=appuser:appuser orchestration/ ./orchestration/
+
+# Copy application configuration
+COPY --chown=appuser:appuser config/ ./config/
+
+# Copy structured output schemas
+COPY --chown=appuser:appuser schemas/ ./schemas/
+
+# Copy agent tools
+COPY --chown=appuser:appuser tools/ ./tools/
+
+# Copy AgentCore entry point
+COPY --chown=appuser:appuser agentcore_runtime/ ./agentcore_runtime/
+
+# Execute as non-root user
+USER appuser
+
+EXPOSE 8080
+
+CMD ["python", "-m", "agentcore_runtime.entrypoint"]
