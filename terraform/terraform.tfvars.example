@@ -1,0 +1,19 @@
+aws_region     = "ap-southeast-2"
+aws_account_id = "806321965869"
+environment    = "dev"
+
+ecr_repository_name    = "insightforge-agent"
+agentcore_runtime_name = "insightforge_agent"
+
+agentcore_execution_role_arn = "arn:aws:iam::806321965869:role/InsightForgeAgentCoreExecutionRole"
+
+app_secret_name = "insightforge/dev/api-keys"
+
+image_retention_count = 5
+
+image_tag = "example-build-tag"
+
+app_environment = {
+  LLM_PROVIDER = "gemini"
+  GEMINI_MODEL = "gemini-3.5-flash-lite"
+}
