@@ -54,7 +54,13 @@ variable "app_environment" {
   type        = map(string)
 
   default = {
-    LLM_PROVIDER = "gemini"
-    GEMINI_MODEL = "gemini-3.5-flash-lite"
+    APP_ENV                = "development"
+    DEBUG                  = "false"
+    EXECUTION_MODE         = "local"
+    LLM_PROVIDER           = "gemini"
+    GEMINI_MODEL           = "gemini-3.5-flash-lite"
+    TAVILY_MAX_RESULTS     = "5"
+    MAX_RESEARCH_TASKS     = "5"
+    MAX_RESEARCH_REVISIONS = "2"
   }
 }
